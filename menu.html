@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Menu | Sneh Kitchen</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .menu-shell { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 36px; padding: 22px; box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+    .tabs { display: flex; gap: 10px; overflow: auto; padding-bottom: 12px; margin-bottom: 20px; }
+    .tab { white-space: nowrap; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08); color: #ffe8c4; border-radius: 999px; padding: 11px 16px; font-weight: 950; cursor: pointer; text-decoration: none;}
+    .tab.active { background: linear-gradient(135deg, var(--yellow), var(--orange)); color: #1b0d08; border-color: transparent; }
+    .item { background: var(--card); color: #2b1208; border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); transition: .25s transform; }
+    .item:hover { transform: translateY(-7px); }
+    .item-img { height: 205px; position: relative; overflow: hidden; background: #edd0a9; }
+    .item-img img { height: 100%; width: 100%; object-fit: cover; transition: .35s transform; }
+    .item:hover .item-img img { transform: scale(1.08); }
+    .tag { position: absolute; top: 14px; left: 14px; padding: 7px 10px; border-radius: 999px; font-weight: 1000; font-size: 12px; color: #fff; background: var(--green); }
+    .tag.nonveg { background: var(--red); }
+    .item-body { padding: 18px; }
+    .item-title { display: flex; justify-content: space-between; align-items: center; margin-bottom:10px; }
+    .item-title h3 { font-size: 22px; margin: 0; }
+    .item-title a { color: inherit; text-decoration: none; }
+    .desc { color: #6c4b35; line-height: 1.45; font-weight: 650; height: 42px; overflow: hidden; margin:0 0 15px 0; }
+    .item-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .price { font-weight: 1000; font-size: 24px; color: #df2b18; }
+    .add { border: 0; border-radius: 999px; background: #1b0d08; color: #fff; padding: 11px 14px; font-weight: 1000; cursor: pointer; text-decoration: none;}
+    .add:hover { background: #df2b18; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo"></span><span>Sneh<br>Kitchen</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Order Menu</a>
+        <a href="login.html" class="nav-login-link">Login</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <a href="cart.html" class="cart-btn">🛒 Cart <span class="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Online Menu</div>
+      <h2 class="page-title">Explore Our Menu</h2>
+    </div>
+
+    <div class="menu-shell">
+      <div class="tabs">
+        <a href="#" class="tab active">Veg Meals</a>
+        <a href="#" class="tab">Non-Veg Meals</a>
+        <a href="#" class="tab">Appetizers</a>
+        <a href="#" class="tab">Burgers</a>
+        <a href="#" class="tab">Beverages</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="item">
+          <div class="item-img">
+            <a href="product.html"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80" alt="Margherita"></a>
+            <span class="tag">VEG</span>
+          </div>
+          <div class="item-body">
+            <div class="item-title">
+              <h3><a href="product.html">Margherita</a></h3>
+              <span style="font-weight:950; color:#c56a00;">★ 4.9</span>
+            </div>
+            <p class="desc">Classic veg meal with rich spices and fresh basil.</p>
+            <div class="item-bottom">
+              <span class="price">₹199</span>
+              <button type="button" class="add" onclick="addToCart('Gourmet Veg Meal', 199, 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80')">Add to Order</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img">
+            <a href="product.html"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=900&q=80" alt="Chicken Tikka Meal"></a>
+            <span class="tag nonveg">NON-VEG</span>
+          </div>
+          <div class="item-body">
+            <div class="item-title">
+              <h3><a href="product.html">Chicken Tikka Meal</a></h3>
+              <span style="font-weight:950; color:#c56a00;">★ 4.8</span>
+            </div>
+            <p class="desc">Spicy chicken tikka, capsicum, onion and signature sauce.</p>
+            <div class="item-bottom">
+              <span class="price">₹329</span>
+              <button type="button" class="add" onclick="addToCart('Chicken Tikka Meal', 329, 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=900&q=80')">Add to Order</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

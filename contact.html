@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Sneh Kitchen</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .contact-info p { font-size: 18px; color: var(--muted); line-height: 1.8; margin-bottom: 30px; }
+    @media (max-width: 850px) { .contact-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo"></span><span>Sneh<br>Kitchen</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Order Menu</a>
+        <a href="login.html" class="nav-login-link">Login</a>
+        <a href="contact.html" class="active">Contact Us</a>
+      </div>
+      <a href="cart.html" class="cart-btn">🛒 Cart <span class="cart-count">0</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-kicker">Get In Touch</div>
+        <h2 class="page-title" style="border: none; padding: 0;">Hungry? Call us now.</h2>
+        <p>
+          <strong>📍 Address:</strong> Cloud Kitchen Hub, Sector 4<br>
+          <strong>📞 Delivery Phone:</strong> +91 99999 99999<br>
+          <strong>✉️ Email:</strong> orders@snehkitchen.com<br>
+          <strong>⏰ Hours:</strong> 11:00 AM – 11:00 PM Daily
+        </p>
+        <a class="main-btn" href="tel:+919999999999" style="margin-right: 15px;">Call For Delivery</a>
+      </div>
+
+      <div class="glass-card" style="width: 100%;">
+        <h3 style="text-align: left; margin-bottom: 20px;">Send a Direct Message</h3>
+        <form onsubmit="event.preventDefault(); showToast('Message saved. Connect this form to Netlify or WhatsApp to receive messages.');">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="main-btn" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
